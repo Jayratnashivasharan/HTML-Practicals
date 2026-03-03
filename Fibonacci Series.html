@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fibonacci Series</title>
+</head>
+<body>
+<h1>Fibonacci Series</h1>
+    <button id="showButton">Show</button>
+    <script>
+        document.getElementById('showButton').addEventListener('click', function() {
+            let fibSeries = [0, 1];
+            for (let i = 2; i < 10; i++) {
+                fibSeries[i] = fibSeries[i - 1] + fibSeries[i - 2];
+            }
+            // window.open('fibonacci.html?' + fibSeries.join(','));
+            document.write(fibSeries);
+        });
+    </script>
+</body>
+</html>

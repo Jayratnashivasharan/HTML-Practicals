@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Number Operation</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background-color: #f0f0f0;
+    }
+    .container {
+        text-align: center;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Number Operation</h1>
+    <label for="number">Enter a number:</label>
+    <input type="number" id="number">
+    <br><br>
+    <label for="operation">Select operation:</label>
+    <select id="operation">
+        <option value="positive">Positive</option>
+        <option value="negative">Negative</option>
+    </select>
+    <br><br>
+    <button onclick="performOperation()">Perform Operation</button>
+    <p id="result"></p>
+</div>
+<script>
+    function performOperation() {
+        const number = parseInt(document.getElementById('number').value);
+        const operation = document.getElementById('operation').value;
+        let result = '';
+        
+        if (operation === 'positive') {
+            result = number >= 0 ? 'The number is positive.' : 'The number is not positive.';
+        } else if (operation === 'negative') {
+            result = number < 0 ? 'The number is negative.' : 'The number is not negative.';
+        }
+        
+        document.getElementById('result').innerText = result;
+    }
+</script>
+</body>
+</html>

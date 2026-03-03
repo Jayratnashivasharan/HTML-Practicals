@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triangular Pyramid</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+    #output {
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+    <h2>Triangular Pyramid</h2>
+    <label for="numLines">Enter the number of lines:</label>
+    <input type="number" id="numLines" min="1" step="1">
+    <button onclick="printPyramid()">Print Pyramid</button>
+    <div id="output"></div>
+
+    <script>
+        function printPyramid() {
+            var numLines = document.getElementById("numLines").value;
+            var output = document.getElementById("output");
+            output.innerHTML = ""; // Clear previous output
+
+            // Loop through each line
+            for (var i = 1; i <= numLines; i++) {
+                // Add spaces before each line
+                for (var j = 1; j <= numLines - i; j++) {
+                    output.innerHTML += "&nbsp;";
+                }
+                // Add stars for each line
+                for (var k = 1; k <= i * 2 - 1; k++) {
+                    output.innerHTML += "*";
+                }
+                output.innerHTML += "<br>";
+            }
+        }
+    </script>
+</body>
+</html>

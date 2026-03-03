@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table of Numbers</title>
+<style>
+    table {
+        border-collapse: collapse;
+        width: 50%;
+        margin: 20px auto;
+    }
+    th, td {
+        border: 1px solid black;
+        padding: 8px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+<form>
+    <label for="num">Enter a number:</label>
+    <input type="number" id="num" name="num" min="2" max="10">
+    <input type="button" value="Generate Table" onclick="generateTable()">
+</form>
+<table id="table"></table>
+<script>
+    function generateTable() {
+        const num = document.getElementById('num').value;
+        let tableContent = '<tr><th>Number</th><th>Result</th></tr>';
+        for (let i = 1; i <= 10; i++) {
+            tableContent += `<tr><td>${num} x ${i}</td><td>${num * i}</td></tr>`;
+        }
+        document.getElementById('table').innerHTML = tableContent;
+    }
+</script>
+</body>
+</html>

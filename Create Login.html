@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Login</title>
+<style>
+    body {
+        margin-top: 100px;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right,pink,lightblue);
+
+    }
+    label {
+        display: block;
+        margin-bottom: 10px;
+    }
+    form{
+        max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to right,pink,lightblue);
+    }
+    
+</style>
+</head>
+<body>
+    <center>
+    
+    <form id="createLoginForm" onsubmit="validatePasswords(event)">
+        <h2>Create Your Login</h2>
+        <label for="loginName">Login Name:</label>
+        <input type="text" id="loginName" name="loginName" required><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br>
+
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required><br>
+
+        <button type="submit">Create Login</button>
+    </form>
+    </center>
+
+    <script>
+        function validatePasswords(event) {
+            event.preventDefault();
+            
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                alert("Passwords do not match. Please try again.");
+                return;
+            }
+
+            // Here you would typically submit the form to a server to create the login.
+            // For demonstration purposes, we'll just log the login name and password.
+            var loginName = document.getElementById("loginName").value;
+            console.log("Login Name: ", loginName);
+            console.log("Password: ", password);
+
+            alert("Login created successfully!");
+            document.getElementById("createLoginForm").reset(); // Reset the form
+        }
+    </script>
+</body>
+</html>

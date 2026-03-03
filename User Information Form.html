@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Information Form</title>
+<style>
+    input {
+        margin-bottom: 10px;
+        padding: 5px;
+        width: 250px;
+    }
+    button {
+        padding: 5px 10px;
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+    <h1>User Information Form</h1>
+    <form id="userForm">
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required><br>
+        <label for="stdCode">STD Code (max 4 digits):</label><br>
+        <input type="number" id="stdCode" name="stdCode" min="0" max="9999" required><br>
+        <label for="landline">Landline Number (5 to 7 digits):</label><br>
+        <input type="number" id="landline" name="landline" min="10000" max="9999999" required><br>
+        <label for="mobile">Mobile Number (10 digits):</label><br>
+        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required><br>
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

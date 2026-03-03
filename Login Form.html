@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login and Display Biodata</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+    label {
+        display: block;
+        margin-bottom: 10px;
+    }
+</style>
+</head>
+<body>
+    <h2>Login</h2>
+    <form id="loginForm" onsubmit="displayBiodata(event)">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required><br>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div id="biodata" style="display: none;">
+        <h2>Biodata</h2>
+        <p>Name: Jay</p>
+        <p>Age: 20</p>
+        <p>Occupation:Software Engineer</p>
+    </div>
+
+    <script>
+        function displayBiodata(event) {
+            event.preventDefault();
+            
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            // Here you would typically make an AJAX request to a server to authenticate the user
+            // and retrieve biodata. For demonstration purposes, we'll just display hardcoded biodata.
+
+            // Check if the username and password are valid (hardcoded for demonstration)
+            if (username === "jay" && password === "jay") {
+                document.getElementById("biodata").style.display = "block";
+            } else {
+                alert("Invalid username or password");
+            }
+        }
+    </script>
+</body>
+</html>

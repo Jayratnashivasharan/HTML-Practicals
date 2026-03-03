@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNG Jewellers</title>
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <style type="text/css">
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.details {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 5px;
+    display: none;
+}
+
+.details h2 {
+    margin-top: 0;
+}
+
+.details p {
+    margin-bottom: 10px;
+}
+
+.details a {
+    color: #333;
+    text-decoration: none;
+    background-color: #ddd;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+    </style>
+</head>
+<body>
+    <header>
+        <h1>PNG Jewellers</h1>
+    </header>
+    <div class="container">
+        <div class="gallery">
+            <div class="item">
+                <img src="img/necklace.jpg" alt="Necklace">
+                <div class="details">
+                    <h2>Necklace</h2>
+                    <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <p>Price: $1000</p>
+                    <a href="necklace_details.html">More Details</a>
+                </div>
+            </div>
+            <div class="item">
+                <img src="img/earrings.jpg" alt="EarRing">
+                <div class="details">
+                    <h2>EarRing</h2>
+                    <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <p>Price: $800</p>
+                    <a href="ring_details.html">More Details</a>
+                </div>
+            </div>
+            <div class="item">
+                <img src="img/bracelet.jpg" alt="Bracelet">
+                <div class="details">
+                    <h2>Bracelet</h2>
+                    <p>Description: Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                    <p>Price: $1200</p>
+                    <a href="bracelet_details.html">More Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const images = document.querySelectorAll('.gallery img');
+
+images.forEach(image => {
+    image.addEventListener('click', () => {
+        image.nextElementSibling.style.display = 'block';
+    });
+});
+    </script>
+</body>
+</html>

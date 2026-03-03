@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Validation</title>
+<style>
+    input {
+        margin: 5px;
+    }
+</style>
+</head>
+<body>
+<form id="myForm">
+    <input type="text" id="textbox1" placeholder="FirstName">
+    <input type="text" id="textbox2" placeholder="middleName">
+    <input type="text" id="textbox3" placeholder="LastName">
+    <button type="button" onclick="validateForm()">Submit</button>
+</form>
+<script>
+    function validateForm() {
+        let inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            if (input.value === '') {
+                alert(`Textbox ${input.id} is empty!`);
+                input.focus();
+            }
+            else{
+            alert("Successfully Uploaded!");
+        }
+        });
+    }
+</script>
+</body>
+</html>
